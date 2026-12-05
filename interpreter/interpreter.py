@@ -1,4 +1,4 @@
-"""Tree-walking interpreter for Nexora 2.
+"""Tree-walking interpreter for Nexora.
 
 Every function call gets its own environment (dictionary), so functions only
 see their parameters and local variables. 'give' is implemented with a

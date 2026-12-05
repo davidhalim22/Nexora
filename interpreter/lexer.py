@@ -1,4 +1,4 @@
-"""Hand-written single-pass lexer for Nexora 2. Time O(n), space O(n)."""
+"""Hand-written single-pass lexer for Nexora. Time O(n), space O(n)."""
 import string
 
 from .errors import LexerError

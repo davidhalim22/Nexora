@@ -1,4 +1,4 @@
-"""Semantic analysis for Nexora 2: symbol tables, scopes and type checking.
+"""Semantic analysis for Nexora: symbol tables, scopes and type checking.
 
 Passes (as in the Week 12 slides):
   1. Declaration pass  - collect every top-level function name/arity.

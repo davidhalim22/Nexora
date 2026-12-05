@@ -1,4 +1,4 @@
-# Nexora 2
+# Nexora
 
 **Nexora** is a small programming language with an interpreter written in Python. It was built for the
 *Compilation Techniques* final project to show every stage of a language front end working together:
@@ -156,7 +156,7 @@ factorial(5)                  // as a statement: the result is ignored
 
 ## Grammar
 
-Nexora 2 uses an LL(1) context-free grammar. `{ }` means repeat, `[ ]` means optional, `EOL` is one or more
+Nexora uses an LL(1) context-free grammar. `{ }` means repeat, `[ ]` means optional, `EOL` is one or more
 newlines (or end of file). The same grammar is in the docstring of `interpreter/parser.py`.
 
 ```

@@ -1,4 +1,4 @@
-"""Recursive-descent parser for Nexora 2 (LL(1), one token of lookahead).
+"""Recursive-descent parser for Nexora (LL(1), one token of lookahead).
 
 EBNF  ( { } = repeat, [ ] = optional, EOL = one or more newlines or EOF ):
 
