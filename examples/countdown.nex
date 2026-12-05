@@ -1,0 +1,10 @@
+// while loop and a negative loop step
+make n = 3
+while n > 0
+    show n
+    make n = n - 1
+end
+loop t from 10 to 0 step -5
+    show "t =", t
+end
+show "Liftoff!"

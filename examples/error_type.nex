@@ -1,0 +1,6 @@
+// Semantic errors: found before the program runs
+make x = 5
+make y = yes + 3
+when x + 1 then
+    show z
+end

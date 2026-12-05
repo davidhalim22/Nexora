@@ -1,0 +1,35 @@
+// Squares, a chain of conditions, and a loop with a step
+define square(n)
+    give n ** 2
+end
+
+define isEven(n)
+    give n % 2 == 0
+end
+
+make total = 0
+loop i from 1 to 5
+    make total = total + square(i)
+end
+show "Sum of squares:", total
+
+repeat 3 times
+    show "ping"
+end
+
+make score = 72
+when score >= 90 then
+    show "Grade A"
+orwhen score >= 70 then
+    show "Grade B"
+otherwise
+    show "Grade C"
+end
+
+loop n from 2 to 10 step 3
+    when isEven(n) then
+        show n, "is even"
+    otherwise
+        show n, "is odd"
+    end
+end

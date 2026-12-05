@@ -1,0 +1,12 @@
+// Variables, text and booleans
+make name = "Nexora"
+make age = 21
+make adult = age >= 18
+
+show "Hello from", name
+show "Next year:", age + 1
+when adult and not (name == "Bob") then
+    show "Adult:", adult
+otherwise
+    show "Minor"
+end

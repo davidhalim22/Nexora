@@ -1,0 +1,7 @@
+// Runtime error: only visible when the program executes
+define half(n)
+    give 10 / n
+end
+show "before"
+show half(2)
+show half(0)

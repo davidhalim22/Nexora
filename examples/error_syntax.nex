@@ -1,0 +1,5 @@
+// Parser error: 'then' is missing
+make score = 80
+when score > 50
+    show "pass"
+end

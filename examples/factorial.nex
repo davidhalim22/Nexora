@@ -1,0 +1,11 @@
+// Recursion: functions may call themselves
+define factorial(n)
+    when n <= 1 then
+        give 1
+    end
+    give n * factorial(n - 1)
+end
+
+loop k from 0 to 6
+    show k, "! =", factorial(k)
+end

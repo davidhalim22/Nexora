@@ -1,0 +1,12 @@
+// FizzBuzz using loop and orwhen
+loop i from 1 to 15
+    when i % 15 == 0 then
+        show "FizzBuzz"
+    orwhen i % 3 == 0 then
+        show "Fizz"
+    orwhen i % 5 == 0 then
+        show "Buzz"
+    otherwise
+        show i
+    end
+end

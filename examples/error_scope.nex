@@ -1,0 +1,10 @@
+// Semantic errors: scope and function calls
+make secret = 42
+define peek()
+    give secret
+end
+define add(a, b)
+    give a + b
+end
+show add(1)
+show missing(2)
