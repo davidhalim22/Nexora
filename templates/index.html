@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexora Workbench</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="bar">
+    <h1>Nexora</h1>
+    <ol class="pipeline" aria-label="Compiler stages">
+      <li data-stage="lexer">Lexer</li>
+      <li data-stage="parser">Parser</li>
+      <li data-stage="semantic">Semantic check</li>
+      <li data-stage="runtime">Interpreter</li>
+    </ol>
+  </header>
+
+  <main class="grid">
+    <section class="pane">
+      <div class="pane-head">
+        <label for="examples">Example</label>
+        <select id="examples"></select>
+        <button id="run" type="button">Run <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+      </div>
+      <textarea id="code" spellcheck="false" aria-label="Nexora source code"></textarea>
+    </section>
+
+    <section class="pane">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="output">Output</button>
+        <button role="tab" aria-selected="false" data-tab="tokens">Tokens</button>
+        <button role="tab" aria-selected="false" data-tab="ast">Syntax tree</button>
+        <button role="tab" aria-selected="false" data-tab="symbols">Symbols</button>
+      </div>
+      <div id="tab-output" class="tabpane">
+        <div id="errors" aria-live="polite"></div>
+        <pre id="output">Press Run to execute the program.</pre>
+        <p id="timing"></p>
+      </div>
+      <div id="tab-tokens" class="tabpane" hidden>
+        <table><thead><tr><th>Position</th><th>Type</th><th>Lexeme</th></tr></thead>
+        <tbody id="tokens"></tbody></table>
+      </div>
+      <div id="tab-ast" class="tabpane" hidden><pre id="ast"></pre></div>
+      <div id="tab-symbols" class="tabpane" hidden>
+        <table><thead><tr><th>Variable</th><th>Type</th></tr></thead>
+        <tbody id="symbols"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
