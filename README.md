@@ -1,8 +1,6 @@
 # Nexora
 
-Nexora is a small programming language with a Python-based interpreter, developed as a final project for the **Compilation Techniques** course (COMP6062001).
-
-The project demonstrates the main stages of a language-processing system, from reading source code to executing a program.
+**Nexora** is a small programming language with an interpreter written in Python. It was developed for the *Compilation Techniques* final project to demonstrate how the main stages of a compiler work together.
 
 ```text
 Source Code
@@ -21,90 +19,71 @@ Typed AST
     ↓
 Interpreter
     ↓
-Program Output
+Output
 ```
 
-The lexer, recursive-descent parser, semantic analyzer, symbol tables, type checker, and tree-walking interpreter are implemented manually. Nexora also provides a Flask-based web interface for writing, executing, and inspecting programs.
-
----
+The lexer, recursive-descent parser, symbol tables, type checker, and tree-walking interpreter are implemented by hand. Nexora also provides a Flask web interface where users can write programs, execute them, and inspect the intermediate results.
 
 ## Table of Contents
 
-1. [Features](#features)
-2. [Requirements](#requirements)
-3. [Installation and Setup](#installation-and-setup)
-4. [Running Nexora](#running-nexora)
-5. [Writing Your First Program](#writing-your-first-program)
-6. [Language Reference](#language-reference)
-7. [Grammar and Tokens](#grammar-and-tokens)
-8. [Compiler Architecture](#compiler-architecture)
-9. [Error Handling](#error-handling)
-10. [Web API](#web-api)
-11. [Project Structure](#project-structure)
-12. [Testing](#testing)
-13. [Benchmarking](#benchmarking)
-14. [Known Limitations](#known-limitations)
-15. [Team](#team)
-16. [Academic Declaration](#academic-declaration)
+- [Features](#features)
+- [Installation and Quick Start](#installation-and-quick-start)
+- [Running Nexora](#running-nexora)
+- [Example Program](#example-program)
+- [Language Guide](#language-guide)
+- [Grammar and Tokens](#grammar-and-tokens)
+- [Compiler Architecture](#compiler-architecture)
+- [Error Handling](#error-handling)
+- [Web API](#web-api)
+- [Project Structure](#project-structure)
+- [Testing and Benchmarking](#testing-and-benchmarking)
+- [Known Limitations](#known-limitations)
+- [Team](#team)
+- [Academic Declaration](#academic-declaration)
 
 ---
 
-## 1. Features
+## Features
+
+Nexora supports the following language and compiler features:
 
 ### Programming Language
-- Variables declared using `make`.
-- Output statements using `show`.
-- Number, string, and boolean data types.
+
+- Variables declared using `make` and output using `show`.
+- Number, string, and boolean values (`yes` / `no`).
 - Arithmetic, comparison, and logical operators.
 - Conditional statements using `when`, `orwhen`, and `otherwise`.
-- Repetition using `repeat`, `loop`, and `while`.
-- User-defined functions with parameters and return values.
-- Recursive function calls.
-- Function calls before their definitions.
-- Comments using `//`.
+- Three types of loops: `repeat`, `loop`, and `while`.
+- Functions with parameters and return values.
+- Recursive functions and calls before function definitions.
+- Single-line comments using `//`.
 
-### Compiler
-- Hand-written lexical analyzer.
+### Compiler and Interpreter
+
+- Hand-written, single-pass lexical analyzer.
 - Recursive-descent LL(1) parser.
 - Abstract Syntax Tree (AST) generation.
-- Semantic analysis and symbol tables.
-- Variable scope checking.
+- Semantic analysis with symbol tables and scope checking.
 - Function argument-count validation.
 - Type checking and return-type inference.
-- Multiple semantic errors reported in one analysis.
-- Line and column information in error messages.
+- Multiple semantic errors reported together, including line and column information.
+- Tree-walking interpreter for program execution.
 
 ### Execution Safety
-Nexora includes execution limits to help prevent:
+
+Nexora includes safety limits to help prevent:
+
 - Infinite loops.
 - Excessive recursive function calls.
 - Extremely large exponent calculations.
 
 ---
 
-## 2. Requirements
+## Installation and Quick Start
 
-| Requirement | Version |
-|---|---|
-| Python | 3.10 or newer |
-| pip | Python package installer |
-| Flask | Installed through `requirements.txt` |
+Nexora requires **Python 3.10 or newer**.
 
-The lexer, parser, semantic analyzer, and interpreter are implemented in Python without external parsing libraries.
-
----
-
-## 3. Installation and Setup
-
-### Step 1: Get the Project
-
-Download or clone the Nexora project and navigate to its root directory.
-
-```bash
-cd Nexora
-```
-
-### Step 2: Create a Virtual Environment
+### 1. Create a Virtual Environment
 
 ```bash
 python -m venv venv
@@ -112,31 +91,21 @@ python -m venv venv
 
 Activate the environment:
 
-**Windows PowerShell**
-```powershell
-.\venv\Scripts\Activate.ps1
-```
-
-**macOS / Linux**
 ```bash
+# Windows PowerShell
+.\venv\Scripts\Activate.ps1
+
+# macOS / Linux
 source venv/bin/activate
 ```
 
-### Step 3: Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
----
-
-## 4. Running Nexora
-
-Nexora provides three main ways to interact with the project.
-
-### 4.1 Web Interface
-
-Start the Flask application:
+### 3. Start the Web Interface
 
 ```bash
 python app.py
@@ -148,18 +117,30 @@ Open the following address in your browser:
 http://127.0.0.1:5000
 ```
 
+---
+
+## Running Nexora
+
+Nexora can be used through the web interface or command-line interface.
+
+### Web Interface
+
+```bash
+python app.py
+```
+
 The web interface allows users to:
-- Write and edit Nexora source code.
-- Execute programs.
+
+- Write and edit Nexora programs.
+- Execute source code.
 - View program output.
-- Inspect generated tokens.
-- Inspect the syntax tree.
-- View symbol and function information.
+- Inspect the generated tokens and AST.
+- View symbol table information.
 - Check the status of each compilation stage.
 
-### 4.2 Command-Line Interface
+### Command-Line Interface
 
-Execute a Nexora source file:
+Run a Nexora program:
 
 ```bash
 python cli.py examples/showcase.nex
@@ -167,23 +148,23 @@ python cli.py examples/showcase.nex
 
 Additional options:
 
-| Command | Description |
+```bash
+python cli.py examples/showcase.nex --tokens
+python cli.py examples/showcase.nex --ast
+```
+
+| Option | Description |
 |---|---|
-| `python cli.py examples/showcase.nex` | Execute a program |
-| `python cli.py examples/showcase.nex --tokens` | Display the token stream |
-| `python cli.py examples/showcase.nex --ast` | Display the typed AST as JSON |
+| `--tokens` | Displays the token stream. |
+| `--ast` | Displays the typed AST as JSON. |
 
-### 4.3 Unit Tests
-
-Run the test suite:
+### Run Tests
 
 ```bash
 python -m unittest discover -v
 ```
 
-### 4.4 Benchmark
-
-Run the benchmark:
+### Run Benchmark
 
 ```bash
 python benchmark.py
@@ -191,12 +172,12 @@ python benchmark.py
 
 ---
 
-## 5. Writing Your First Program
+## Example Program
 
-The following example demonstrates variables, functions, loops, arithmetic operations, and conditional statements.
+The following program demonstrates functions, variables, loops, arithmetic operations, and conditional statements.
 
 ```text
-// Calculate the sum of squares
+// Calculate squares and check a score
 
 define square(n)
     give n ** 2
@@ -210,8 +191,6 @@ end
 
 show "Sum of squares:", total
 
-// Check the score
-
 make score = 72
 
 when score >= 90 then
@@ -223,7 +202,7 @@ otherwise
 end
 ```
 
-**Expected output:**
+**Output:**
 
 ```text
 Sum of squares: 55
@@ -232,31 +211,26 @@ Grade B
 
 ---
 
-## 6. Language Reference
+## Language Guide
 
-### 6.1 Basic Syntax
+This section introduces Nexora's syntax, data types, operators, control flow, and functions.
+
+### 1. Basic Syntax
 
 | Feature | Syntax | Description |
 |---|---|---|
-| Comment | `// text` | Comment until the end of the line |
-| Variable | `make x = 5` | Declares a variable |
-| Output | `show x` | Displays a value |
-| Number | `10`, `3.14` | Numeric values |
-| String | `"Hello"` | Text value |
-| Boolean | `yes`, `no` | Boolean values |
+| Comment | `// text` | Continues to the end of the line. |
+| Variable | `make x = 5` | Declares a variable. |
+| Output | `show a, b, c` | Displays values separated by single spaces. |
+| Types | `number`, `string`, `boolean` | Supported data types. |
+| Boolean | `yes`, `no` | Boolean values. |
+| String | `"hello\n"` | Text with supported escape sequences. |
 
-Important rules:
-- Each statement must be written on a separate line.
-- Keywords must be lowercase.
-- Variables cannot change type after their first declaration.
+**Syntax rules:**
 
-### 6.2 Data Types
-
-| Type | Description | Example |
-|---|---|---|
-| `number` | Numeric values | `10`, `3.14` |
-| `string` | Text values | `"Hello"` |
-| `boolean` | True or false values | `yes`, `no` |
+- One statement per line.
+- Keywords must be lowercase. For example, `SHOW` is an ordinary identifier, not a keyword.
+- A variable's type is fixed by its first `make` declaration.
 
 Supported string escape sequences:
 
@@ -267,88 +241,84 @@ Supported string escape sequences:
 | `\"` | Double quotation mark |
 | `\\` | Backslash |
 
-### 6.3 Operators
+### 2. Operators
 
 Operators are evaluated according to the following precedence, from lowest to highest.
 
-| Precedence | Operators | Description |
+| Level | Operators | Description |
 |---|---|---|
-| 1 | `or` | Logical OR |
-| 2 | `and` | Logical AND |
-| 3 | `not` | Logical NOT |
-| 4 | `==`, `!=`, `<`, `<=`, `>`, `>=` | Comparison |
-| 5 | `+`, `-` | Addition and subtraction |
-| 6 | `*`, `/`, `%` | Multiplication, division, and modulo |
-| 7 | Unary `-` | Negative value |
-| 8 | `**` | Exponentiation |
+| 1 | `or` | Logical OR (short-circuit). |
+| 2 | `and` | Logical AND (short-circuit). |
+| 3 | `not` | Logical NOT. |
+| 4 | `==`, `!=`, `<`, `<=`, `>`, `>=` | Comparison operators. |
+| 5 | `+`, `-` | Addition and subtraction. |
+| 6 | `*`, `/`, `%` | Multiplication, division, and modulo. |
+| 7 | Unary `-` | Negation. |
+| 8 | `**` | Exponentiation (right-associative). |
 
-Additional behavior:
-- `and` and `or` use short-circuit evaluation.
+Additional operator behavior:
+
 - `==` requires both operands to have the same type.
-- `+` can concatenate strings when either operand is a string.
+- `+` joins text if either operand is a string.
 - `/` produces a whole number when the division is exact.
 - Exponentiation is right-associative.
 
-### 6.4 Variables and Output
-
-Variables are declared using `make`.
+For example:
 
 ```text
-make name = "Nexora"
-make age = 20
-
-show name
-show "Age:", age
+show 2 ** 3 ** 2
+show -2 ** 2
 ```
 
-Multiple values can be displayed in one `show` statement. Values are separated by spaces.
-
-### 6.5 Conditional Statements
-
-Nexora uses `when`, `orwhen`, and `otherwise`.
+Output:
 
 ```text
-make score = 85
+512
+-4
+```
 
-when score >= 90 then
-    show "Excellent"
-orwhen score >= 70 then
-    show "Good"
+### 3. Conditional Statements
+
+Nexora uses `when`, `orwhen`, and `otherwise` for conditional execution.
+
+```text
+when x > 10 then
+    show "big"
+orwhen x > 5 then
+    show "medium"
 otherwise
-    show "Needs improvement"
+    show "small"
 end
 ```
 
-Rules:
 - `when` begins a conditional statement.
 - `orwhen` adds another condition.
-- `otherwise` provides an optional fallback.
+- `otherwise` is an optional fallback branch.
 - Conditions must evaluate to boolean values.
-- Every conditional statement must end with `end`.
 
-### 6.6 Loops
+### 4. Loops
 
 Nexora supports three types of loops.
 
 **Repeat loop**
 
+Executes a block a specified number of times. The count must be a whole number.
+
 ```text
 repeat 3 times
-    show "Hello"
+    show "hi"
 end
 ```
-
-Executes a block a specified number of times. The repetition count must be a whole number.
 
 **Counted loop**
 
+Executes a block using a loop variable and a numeric range.
+
 ```text
-loop i from 1 to 10 step 2
+loop i from 1 to 10 step 3
     show i
 end
 ```
-
-Executes a block using a loop variable and numeric range.
 
 - The range is inclusive.
 - The `step` value is optional.
@@ -356,37 +326,17 @@ Executes a block using a loop variable and numeric range.
 
 **While loop**
 
-```text
-make x = 5
+Repeats a block while its condition remains true.
 
+```text
 while x > 0
-    show x
     make x = x - 1
 end
 ```
 
-Repeats a block while its condition is true.
-
-### 6.7 Functions
+### 5. Functions
 
 Functions are declared using `define` and return values using `give`.
-
-```text
-define add(a, b)
-    give a + b
-end
-
-show add(5, 3)
-```
-
-Functions support:
-- Parameters.
-- Return values.
-- Recursive calls.
-- Calls before their definitions.
-- Calls to other functions.
-
-**Recursive function example:**
 
 ```text
 define factorial(n)
@@ -400,52 +350,63 @@ end
 show factorial(5)
 ```
 
-Function rules:
-- Function definitions are only allowed at the top level.
-- Functions can access their parameters and local variables.
-- Functions cannot access global variables directly. Global values must be passed as arguments.
+Functions support parameters, return values, recursion, and calls before their definitions.
+
+**Function rules:**
+
+- `define` is only allowed at the top level of a program.
+- A function can access only its own parameters and local variables. Global variables must be passed as arguments.
+- Functions can call other functions, including functions defined later.
 - `give` immediately ends the function and returns its value.
 - Using `give` outside a function is an error.
 - A function that never uses `give` cannot be used inside an expression.
 
-### 6.8 Execution Safety Limits
+A function can also be called as a statement when its return value is not needed:
 
-| Limit | Maximum | Purpose |
+```text
+factorial(5)
+```
+
+### 6. Execution Safety Limits
+
+Nexora applies the following limits during execution:
+
+| Limit | Value | Purpose |
 |---|---:|---|
-| Executed statements | 500,000 | Helps prevent infinite loops |
-| Function call depth | 100 | Helps prevent infinite recursion |
-| Exponent size | 1,000 | Prevents excessively large exponent calculations |
+| Executed statements | 500,000 | Helps prevent infinite loops. |
+| Function call depth | 100 | Helps prevent infinite recursion. |
+| Exponent size | 1,000 | Prevents excessively large calculations. |
 
 Exceeding a limit produces a runtime error.
 
 ---
 
-## 7. Grammar and Tokens
+## Grammar and Tokens
 
 Nexora uses an **LL(1) context-free grammar** for syntax analysis.
 
 Grammar notation:
+
 - `{ }` means zero or more repetitions.
 - `[ ]` means an optional element.
 - `EOL` means one or more newlines or the end of the file.
 - `EOF` means the end of the input.
 
-### 7.1 Grammar
+The grammar is also documented in the docstring of `interpreter/parser.py`.
+
+### Grammar
 
 ```text
 program     = { statement } EOF
 
-statement   = make | show | when | repeat | loop
-            | while | define | give | call
+statement   = make | show | when | repeat | loop | while | define | give | call
 
 make        = "make" IDENT "=" expr EOL
-
 show        = "show" expr { "," expr } EOL
 
 when        = "when" expr "then" EOL block
               { "orwhen" expr "then" EOL block }
-              [ "otherwise" EOL block ]
-              "end" EOL
+              [ "otherwise" EOL block ] "end" EOL
 
 repeat      = "repeat" expr "times" EOL block "end" EOL
 
@@ -454,36 +415,25 @@ loop        = "loop" IDENT "from" expr "to" expr
 
 while       = "while" expr EOL block "end" EOL
 
-define      = "define" IDENT "(" [ params ] ")" EOL
-              block "end" EOL
+define      = "define" IDENT "(" [ params ] ")" EOL block "end" EOL
 
 give        = "give" expr EOL
-
 call        = IDENT "(" [ args ] ")" EOL
 
 block       = { statement }
-
 params      = IDENT { "," IDENT }
-
 args        = expr { "," expr }
 
 expr        = or_expr
-
 or_expr     = and_expr { "or" and_expr }
-
 and_expr    = not_expr { "and" not_expr }
-
 not_expr    = "not" not_expr | comparison
 
-comparison  = arith [ ( "==" | "!=" | "<" | "<="
-                       | ">" | ">=" ) arith ]
+comparison  = arith [ ( "==" | "!=" | "<" | "<=" | ">" | ">=" ) arith ]
 
 arith       = term { ( "+" | "-" ) term }
-
 term        = unary { ( "*" | "/" | "%" ) unary }
-
 unary       = "-" unary | power
-
 power       = primary [ "**" unary ]
 
 primary     = NUMBER | STRING | "yes" | "no"
@@ -491,151 +441,156 @@ primary     = NUMBER | STRING | "yes" | "no"
             | "(" expr ")"
 ```
 
-### 7.2 Token Definitions
+### Token Definitions
 
 | Token | Pattern or Description |
 |---|---|
-| `IDENT` | `[a-zA-Z_][a-zA-Z0-9_]*`, unless it is a keyword |
+| `IDENT` | `[a-zA-Z_][a-zA-Z0-9_]*`, unless it is a keyword. |
 | `NUMBER` | `[0-9]+(\.[0-9]+)?` |
-| `STRING` | Double-quoted text with supported escape sequences |
-| Keywords | `make`, `show`, `when`, `then`, `orwhen`, `otherwise`, `repeat`, `times`, `loop`, `from`, `to`, `step`, `while`, `define`, `give`, `end`, `and`, `or`, `not`, `yes`, `no` |
-| Operators | `+`, `-`, `*`, `/`, `%`, `**`, `=`, `==`, `!=`, `<`, `<=`, `>`, `>=` |
-| Punctuation | `(`, `)`, `,` |
+| `STRING` | Double-quoted text with supported escape sequences. |
+| Keywords | `make`, `show`, `when`, `then`, `orwhen`, `otherwise`, `repeat`, `times`, `loop`, `from`, `to`, `step`, `while`, `define`, `give`, `end`, `and`, `or`, `not`, `yes`, `no`. |
+| Operators | `+`, `-`, `*`, `/`, `%`, `**`, `=`, `==`, `!=`, `<`, `<=`, `>`, `>=`. |
+| Punctuation | `(`, `)`, `,`. |
 
 ---
 
-## 8. Compiler Architecture
+## Compiler Architecture
 
-Nexora processes source code through four main stages.
+Nexora processes source code through four main stages. Each stage performs a specific task before passing its result to the next stage.
 
-### 8.1 Lexical Analysis
+### 1. Lexical Analysis
 
 **File:** `interpreter/lexer.py`
 
 The lexer reads source code character by character and converts it into tokens.
 
-Responsibilities:
+Its responsibilities include:
+
 - Recognizing keywords, identifiers, numbers, strings, and operators.
 - Tracking line and column positions.
-- Detecting illegal characters.
-- Detecting malformed numbers.
+- Detecting illegal characters and malformed numbers.
 - Detecting unterminated strings.
 
 The lexer uses a hand-written, single-pass scanning approach.
 
-### 8.2 Syntax Analysis
+### 2. Syntax Analysis
 
 **File:** `interpreter/parser.py`
 
 The parser receives tokens from the lexer and checks whether they follow Nexora's grammar.
 
-It uses recursive-descent LL(1) parsing:
+It uses a recursive-descent LL(1) parsing approach:
+
 - Each grammar rule is represented by a parser method.
 - Parsing uses one token of lookahead.
 - The parser does not use backtracking.
 - A successful parse produces an Abstract Syntax Tree (AST).
 
-### 8.3 Semantic Analysis
+### 3. Semantic Analysis
 
 **File:** `interpreter/semantic.py`
 
 The semantic analyzer checks whether a syntactically valid program follows Nexora's semantic rules.
 
-Responsibilities:
+Its responsibilities include:
+
 - Collecting function declarations.
-- Managing variable scopes.
-- Checking variable declarations and usage.
+- Checking variable scopes and declarations.
 - Validating function calls and argument counts.
 - Checking operand and expression types.
-- Checking conditional expressions.
 - Inferring function return types.
 - Annotating the AST with type information.
 
-The semantic analyzer can report multiple errors in one analysis.
+The semantic analyzer reports all detected semantic errors rather than stopping at the first one.
 
-### 8.4 Interpretation
+### 4. Interpretation
 
 **File:** `interpreter/interpreter.py`
 
-The interpreter executes the AST.
+The interpreter executes the typed AST.
 
-Responsibilities:
+Its responsibilities include:
+
 - Evaluating expressions.
 - Executing statements.
 - Managing variables and function calls.
-- Handling return values through `give`.
-- Performing runtime checks when a value's type is only known as `any`.
+- Handling function returns through `give`.
+- Performing runtime checks when the compiler only knows a value's type as `any`.
 
 Each function call uses its own variable dictionary.
 
-### 8.5 Pipeline
+### Compilation Pipeline
 
 **File:** `interpreter/pipeline.py`
 
-The pipeline connects the four stages and executes them in the correct order.
-
-It provides the `run(source)` entry point:
+The pipeline connects all four stages and runs them in order:
 
 1. Lexical analysis.
 2. Syntax analysis.
 3. Semantic analysis.
 4. Interpretation.
 
-### 8.6 Compiler Concepts Demonstrated
+It provides the `run(source)` entry point and returns the result of processing the program.
 
-| Compiler Concept | Implementation |
+### Compiler Concepts Demonstrated
+
+| Concept | Implementation |
 |---|---|
-| Regular expressions and DFA-style scanning | Token patterns in `lexer.py` |
-| Context-free grammar and EBNF | Grammar documentation in `parser.py` |
-| Left-recursion removal | Operator parsing loops |
-| Left factoring | Identifier handling in `primary` |
-| Recursive-descent parsing | `parser.py` |
-| LL(1) predictive parsing | One-token lookahead |
-| Abstract Syntax Tree | `nodes.py` |
-| Symbol tables and scopes | `semantic.py` and `interpreter.py` |
-| Type checking and inference | `semantic.py` |
-| Tree-walking interpretation | `interpreter.py` |
+| Regular expressions and DFA-style scanning | Token patterns in `lexer.py`. |
+| Context-free grammar and EBNF | Grammar documented in `parser.py`. |
+| Left-recursion removal | Operator parsing loops. |
+| Left factoring | Variable and function-call handling in `primary`. |
+| Recursive-descent LL(1) parsing | `parser.py`. |
+| Abstract Syntax Tree | `nodes.py`. |
+| Symbol tables and scopes | `semantic.py` and `interpreter.py`. |
+| Type checking and inference | `semantic.py`. |
+| Tree-walking interpretation | `interpreter.py`. |
 
-### 8.7 Complexity Analysis
+### Complexity Analysis
 
 Let:
-- `n` represent the source input size.
-- `t` represent the number of tokens.
-- `m` represent the number of AST nodes.
-- `d` represent nesting or call depth.
-- `v` represent the number of variables.
-- `f` represent the number of functions.
+
+- `n` = source input size.
+- `t` = number of tokens.
+- `m` = number of AST nodes.
+- `d` = nesting depth.
+- `v` = number of variables.
+- `f` = number of functions.
 
 | Stage | Time Complexity | Space Complexity |
 |---|---|---|
-| Lexer | O(n) | O(n) for tokens |
-| Parser | O(t) | O(t) for AST, plus O(d) call stack |
-| Semantic Analyzer | O(m) | O(v + f) |
-| Interpreter | O(steps executed) | O(v + call depth) |
+| Lexer | O(n) | O(n) for tokens. |
+| Parser | O(t) | O(t) for AST, plus O(d) call stack. |
+| Semantic Analyzer | O(m) | O(v + f). |
+| Interpreter | O(steps executed) | O(v + call depth). |
 
-The benchmark script measures processing time using generated programs of increasing sizes.
+The benchmark script measures the first three stages using generated programs ranging from approximately 16,000 to over 500,000 tokens.
 
 ---
 
-## 9. Error Handling
+## Error Handling
 
-Nexora reports errors with information about the compilation stage, line number, and column number.
+Nexora reports errors with their compilation stage, line number, and column number.
 
 Errors are grouped into four categories:
 
-- **Lexer errors:** Invalid characters, malformed numbers, and unterminated strings.
-- **Parser errors:** Source code that does not follow the grammar.
-- **Semantic errors:** Invalid variable usage, incompatible types, and incorrect function calls.
-- **Runtime errors:** Problems encountered during program execution.
+| Error Type | Description |
+|---|---|
+| Lexer | Invalid characters, malformed numbers, and unterminated strings. |
+| Parser | Source code that does not follow the grammar. |
+| Semantic | Invalid variable usage, incompatible types, and incorrect function calls. |
+| Runtime | Problems encountered during program execution. |
 
-### 9.1 Parser Error Example
+### Error Examples
+
+**Parser error**
 
 ```text
 parser error at line 3, column 16:
 Expected 'then' after the condition, found end of line
 ```
 
-### 9.2 Semantic Error Examples
+**Semantic errors**
 
 ```text
 semantic error at line 3, column 14:
@@ -648,7 +603,7 @@ semantic error at line 5, column 10:
 Undeclared variable 'z' (use 'make' before using it)
 ```
 
-Function-related errors:
+**Function-related errors**
 
 ```text
 semantic error at line 4, column 10:
@@ -661,31 +616,29 @@ semantic error at line 10, column 6:
 Unknown function 'missing' (use 'define' first)
 ```
 
-### 9.3 Runtime Error Example
+**Runtime error**
 
 ```text
 runtime error at line 3, column 13:
 Division by zero
 ```
 
-### 9.4 Web Interface Error Display
-
 The web interface displays the four compilation stages as a status strip:
 
-1. Lexer
-2. Parser
-3. Semantic check
-4. Interpreter
+- Lexer
+- Parser
+- Semantic check
+- Interpreter
 
 A stage turns green when it passes and red when it fails. Stages that cannot run because an earlier stage failed are marked as skipped.
 
 ---
 
-## 10. Web API
+## Web API
 
 Nexora provides a JSON API through its Flask application.
 
-### 10.1 Run a Program
+### Run a Program
 
 **Endpoint:**
 
@@ -701,22 +654,22 @@ POST /api/run
 }
 ```
 
-### 10.2 Response Fields
+### Response Fields
 
 | Field | Description |
 |---|---|
-| `success` | `true` if every stage passed |
-| `output` | List of printed output lines |
-| `tokens` | Token information, including type, lexeme, line, and column |
-| `ast` | Typed syntax tree, or `null` if parsing failed |
-| `symbols` | Global variables and their types |
-| `functions` | Function parameters and inferred return types |
-| `errors` | Error information, including stage, message, line, and column |
-| `stages` | Status of each stage: `ok`, `failed`, or `skipped` |
-| `timings_ms` | Execution time for each stage |
-| `steps` | Number of statements executed |
+| `success` | `true` if every stage passed. |
+| `output` | List of printed output lines. |
+| `tokens` | Token list containing type, lexeme, line, and column. |
+| `ast` | Typed syntax tree, or `null` if parsing failed. |
+| `symbols` | Global variables and their types. |
+| `functions` | Function parameters and inferred return types. |
+| `errors` | Error list containing stage, message, line, and column. |
+| `stages` | Status of each stage: `ok`, `failed`, or `skipped`. |
+| `timings_ms` | Execution time for each stage. |
+| `steps` | Number of statements executed. |
 
-### 10.3 List Available Examples
+### List Available Examples
 
 **Endpoint:**
 
@@ -724,126 +677,86 @@ POST /api/run
 GET /api/examples
 ```
 
-This endpoint lists the example programs available in the `examples/` directory.
+Returns the available example programs from the `examples/` directory.
 
 ---
 
-## 11. Project Structure
+## Project Structure
 
 ```text
 Nexora/
-│
 ├── interpreter/
-│   ├── __init__.py
-│   ├── tokens.py
-│   ├── errors.py
-│   ├── lexer.py
-│   ├── nodes.py
-│   ├── parser.py
-│   ├── semantic.py
-│   ├── interpreter.py
-│   └── pipeline.py
+│   ├── __init__.py        package exports
+│   ├── tokens.py          Token class, keywords, operator tables
+│   ├── errors.py          LexerError, ParserError, SemanticError, NexoraRuntimeError
+│   ├── lexer.py           characters → tokens
+│   ├── nodes.py           AST node classes
+│   ├── parser.py          tokens → AST
+│   ├── semantic.py        scopes, types, function table
+│   ├── interpreter.py     executes the AST
+│   └── pipeline.py        run(source): all four stages
 │
 ├── templates/
-│   └── index.html
+│   └── index.html         web interface
 │
 ├── static/
-│   ├── style.css
-│   └── script.js
+│   ├── style.css          interface styling
+│   └── script.js          interface behavior
 │
-├── examples/
-│   └── sample Nexora programs
-│
+├── examples/              sample Nexora programs
 ├── tests/
-│   ├── test_nexora.py
-│   └── benchmark.py
+│   └── test_nexora.py     86 unit tests
 │
 ├── docs/
-│   └── DESIGN.md
+│   └── DESIGN.md          design notes for the report
 │
-├── app.py
-├── cli.py
-├── benchmark.py
-├── requirements.txt
+├── app.py                 Flask server and JSON API
+├── cli.py                 command-line runner
+├── benchmark.py           performance measurements
+├── requirements.txt       project dependencies
 ├── README.md
 └── .gitignore
 ```
 
-### Main Files and Directories
-
-| File or Directory | Purpose |
-|---|---|
-| `interpreter/` | Contains the compiler and interpreter implementation |
-| `tokens.py` | Defines token structures, keywords, and operator tables |
-| `errors.py` | Defines lexer, parser, semantic, and runtime errors |
-| `lexer.py` | Converts source characters into tokens |
-| `nodes.py` | Defines AST node classes |
-| `parser.py` | Converts tokens into an AST |
-| `semantic.py` | Performs scope analysis, type checking, and function analysis |
-| `interpreter.py` | Executes the AST |
-| `pipeline.py` | Connects all four processing stages |
-| `templates/` | Contains the HTML web interface |
-| `static/` | Contains CSS and JavaScript files |
-| `examples/` | Contains sample Nexora programs |
-| `tests/` | Contains unit tests and benchmark-related code |
-| `docs/DESIGN.md` | Contains additional design documentation |
-| `app.py` | Runs the Flask server and provides the JSON API |
-| `cli.py` | Provides the command-line interface |
-| `benchmark.py` | Measures performance using generated programs |
-| `requirements.txt` | Lists project dependencies |
-
 ---
 
-## 12. Testing
+## Testing and Benchmarking
 
-Nexora includes a unit test suite to verify the behavior of its language-processing stages.
+### Unit Tests
 
-Run all tests:
+Run the complete test suite:
 
 ```bash
 python -m unittest discover -v
 ```
 
-The test suite covers:
+The suite contains **86 unit tests** covering:
 
-| Test Area | Coverage |
-|---|---|
-| Lexer | Token recognition, source positions, and lexical errors |
-| Parser | Operator precedence, associativity, grammar rules, and syntax errors |
-| Execution | Behavior of supported statement types |
-| Semantic Analysis | Variable scopes, type checking, and function validation |
-| Runtime | Execution safety limits and runtime errors |
+- Lexer token recognition, source positions, and error cases.
+- Parser precedence, associativity, and syntax errors.
+- Execution of supported statement types.
+- Semantic checks, including scopes, types, and functions.
+- Runtime safety limits.
 
-The project README identifies the suite as containing 86 unit tests.
+### Benchmarking
 
----
-
-## 13. Benchmarking
-
-Nexora includes a benchmark script to evaluate how processing time changes as program size increases.
-
-Run the benchmark:
+Run the benchmark script:
 
 ```bash
 python benchmark.py
 ```
 
-The script generates increasingly large programs and measures the performance of the compiler stages.
-
-The generated programs range from approximately 16,000 to over 500,000 tokens.
-
-The purpose of benchmarking is to observe how the processing stages scale as the input program becomes larger.
+The benchmark measures the processing time of the first three compiler stages using generated programs of increasing sizes, from approximately 16,000 to over 500,000 tokens.
 
 ---
 
-## 14. Known Limitations
+## Known Limitations
 
-Nexora is a small educational programming language and does not aim to provide every feature found in general-purpose languages.
+Nexora is an educational programming language and does not aim to support every feature of a general-purpose language.
 
 Current limitations include:
 
-- No lists or dictionaries.
-- No user input or file access.
+- No lists, dictionaries, user input, or file access.
 - One statement per line.
 - Function definitions are only allowed at the top level.
 - Functions cannot access global variables directly.
@@ -853,7 +766,7 @@ Current limitations include:
 
 ---
 
-## 15. Team
+## Team
 
 | Member | Responsibility |
 |---|---|
@@ -864,22 +777,10 @@ Current limitations include:
 
 ---
 
-## 16. Academic Declaration
+## Academic Declaration
 
-This project was developed for the **Compilation Techniques** course (COMP6062001).
+This project was developed for the *Compilation Techniques* course (COMP6062001).
 
-### Generative AI Use
-
-[Describe accurately how generative AI tools were used, including assistance with code generation, design discussions, test ideas, or documentation. Specify which parts were reviewed, tested, and modified by the team.]
-
-### External Sources
-
-[List any external code, libraries, papers, documentation, or course materials used during development.]
-
-### Libraries
-
-The project uses:
-- Python standard library.
-- Flask, for the web server and API.
-
-The lexer, parser, semantic analyzer, and interpreter are implemented without external parsing libraries.
+- **Generative AI use:** [Describe exactly how AI assistance was used, including code generation, design discussions, test ideas, and which parts the team reviewed, tested, and modified.]
+- **External sources:** [List any external code, libraries, papers, or course materials used.]
+- **Libraries:** Python standard library and Flask (web server only). The lexer, parser, semantic analyzer, and interpreter use no external parsing libraries.
