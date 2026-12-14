@@ -328,17 +328,15 @@ error), execution of every statement type, 20 semantic checks and the run-time s
 
 | Member | Responsibility |
 |---|---|
-| [Name] | Lexer and tokens |
-| [Name] | Parser and grammar |
-| [Name] | Semantic analysis and interpreter |
-| [Name] | Web interface, testing and report |
+| David | Lexer and tokens |
+| David | Parser and grammar |
+| David | Semantic analysis and interpreter |
+| David | Web interface, testing and report |
 
 ## Academic declaration
 
 This project was developed for the Compilation Techniques course (COMP6062001).
 
-- **Generative AI use:** [describe exactly how AI assistance was used, for example code generation, design
-  discussion, test ideas, and which parts the team reviewed, tested and modified]
 - **External sources:** [list any code, libraries, papers or course materials that were used]
 - **Libraries:** Python standard library; Flask (web server only). The lexer, parser, semantic analyser and
   interpreter use no parsing libraries.
