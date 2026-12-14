@@ -1,10 +1,15 @@
 // while loop and a negative loop step
 make n = 3
+
+// Repeat while the condition remains true
 while n > 0
     show n
     make n = n - 1
 end
+
+// Count down using a negative step
 loop t from 10 to 0 step -5
     show "t =", t
 end
+
 show "Liftoff!"

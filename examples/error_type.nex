@@ -1,6 +1,12 @@
 // Semantic errors: found before the program runs
+
+// Declare a numeric variable
 make x = 5
+
+// Invalid operation: boolean plus number
 make y = yes + 3
+
+// Invalid condition type and undeclared variable
 when x + 1 then
     show z
 end

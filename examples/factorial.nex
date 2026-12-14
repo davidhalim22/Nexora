@@ -1,11 +1,16 @@
 // Recursion: functions may call themselves
 define factorial(n)
+
+    // Base case: stop recursion when n is 1 or less
     when n <= 1 then
         give 1
     end
+
+    // Recursive case: multiply n by the factorial of n - 1
     give n * factorial(n - 1)
 end
 
+// Display factorial values from 0 through 6
 loop k from 0 to 6
     show k, "! =", factorial(k)
 end

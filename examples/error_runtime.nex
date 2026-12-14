@@ -1,7 +1,13 @@
 // Runtime error: only visible when the program executes
+
+// Function that divides 10 by the supplied number
 define half(n)
     give 10 / n
 end
+
+// These statements execute before the error
 show "before"
 show half(2)
+
+// This call causes division by zero at runtime
 show half(0)

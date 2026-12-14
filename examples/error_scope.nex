@@ -1,10 +1,20 @@
 // Semantic errors: scope and function calls
+
+// Declare a global variable
 make secret = 42
+
+// This function demonstrates that function scope cannot access globals
 define peek()
     give secret
 end
+
+// Function that expects two arguments
 define add(a, b)
     give a + b
 end
+
+// Incorrect number of arguments
 show add(1)
+
+// Call to an undeclared function
 show missing(2)

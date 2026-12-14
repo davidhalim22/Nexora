@@ -1,11 +1,19 @@
 // FizzBuzz using loop and orwhen
 loop i from 1 to 15
+
+    // Check divisibility by both 3 and 5 first
     when i % 15 == 0 then
         show "FizzBuzz"
+
+    // Check divisibility by 3
     orwhen i % 3 == 0 then
         show "Fizz"
+
+    // Check divisibility by 5
     orwhen i % 5 == 0 then
         show "Buzz"
+
+    // Display the number when no condition matches
     otherwise
         show i
     end

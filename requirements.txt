@@ -1,1 +1,2 @@
+# Flask web framework used by the Nexora Workbench.
 Flask>=3.0,<4.0

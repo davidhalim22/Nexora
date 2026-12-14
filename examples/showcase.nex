@@ -1,22 +1,28 @@
 // Squares, a chain of conditions, and a loop with a step
+
+// Function that returns the square of a number
 define square(n)
     give n ** 2
 end
 
+// Function that checks whether a number is even
 define isEven(n)
     give n % 2 == 0
 end
 
+// Calculate the sum of squares from 1 to 5
 make total = 0
 loop i from 1 to 5
     make total = total + square(i)
 end
 show "Sum of squares:", total
 
+// Repeat a statement three times
 repeat 3 times
     show "ping"
 end
 
+// Demonstrate a conditional chain
 make score = 72
 when score >= 90 then
     show "Grade A"
@@ -26,6 +32,7 @@ otherwise
     show "Grade C"
 end
 
+// Check whether loop values are even or odd
 loop n from 2 to 10 step 3
     when isEven(n) then
         show n, "is even"
