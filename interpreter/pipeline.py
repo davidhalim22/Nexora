@@ -11,7 +11,7 @@ What this file does:
 import sys
 import time
 
-from .errors import NexoraError, NexoraRuntimeError
+from .errors import NexoraError, NexoraRuntimeError, ParserError, SemanticError
 from .lexer import Lexer
 from .parser import Parser
 from .semantic import SemanticAnalyzer
@@ -72,10 +72,15 @@ def run(source, max_steps=DEFAULT_MAX_STEPS):
         result["stages"]["parser"] = "ok"
     except NexoraError as e:
         return fail("parser", [e])
+    except RecursionError:      # very deeply nested brackets exceed Python's recursion limit
+        return fail("parser", [ParserError("Program is nested too deeply")])
 
     # Stage 3: semantic analysis - check names, scopes and types (may report several errors)
-    variables, functions, errors = timed("semantic", lambda: SemanticAnalyzer().analyze(program))
-    result["ast"] = ast_to_dict(program)
+    try:
+        variables, functions, errors = timed("semantic", lambda: SemanticAnalyzer().analyze(program))
+        result["ast"] = ast_to_dict(program)
+    except RecursionError:      # very long or deep expressions make the tree walk too deep
+        return fail("semantic", [SemanticError("Expression is nested too deeply")])
     result["symbols"] = dict(variables)
     result["functions"] = {name: {"params": f.params, "returns": f.returns}
                            for name, f in functions.items()}
